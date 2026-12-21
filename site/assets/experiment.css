@@ -9,7 +9,27 @@
 :root[data-mode=dark] body,:root[data-mode=system] body{background:var(--fx-canvas);color:var(--fx-text)}
 :root[data-mode=dark] a,:root[data-mode=system] a{color:var(--fx-link)}
 :root[data-mode=dark] .fixture-label,:root[data-mode=dark] .fixture-note,:root[data-mode=system] .fixture-label,:root[data-mode=system] .fixture-note{color:var(--fx-muted);border-color:var(--fx-border)}
-.usa-accordion__button,.usa-banner__button{background:var(--fx-surface)!important;color:var(--fx-text)!important;border:1px solid var(--fx-border)!important;text-align:start}
+.usa-accordion__button,.usa-banner__button{background-color:var(--fx-surface)!important;color:var(--fx-text)!important;border:1px solid var(--fx-border)!important;text-align:start}
+
+/* Keep USWDS positioning and forced-colors indicators. Banner buttons also
+ * use the accordion class, so scope white icons to accordion headings. */
+@media (forced-colors: none) {
+  .usa-accordion__heading > .usa-accordion__button[aria-expanded="false"] {
+    --fx-dark-icon: url("../vendor/uswds/img/usa-icons-bg/add--white.svg");
+  }
+  .usa-accordion__heading > .usa-accordion__button[aria-expanded="true"] {
+    --fx-dark-icon: url("../vendor/uswds/img/usa-icons-bg/remove--white.svg");
+  }
+  :root[data-mode=dark] .usa-accordion__heading > .usa-accordion__button {
+    background-image: var(--fx-dark-icon);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-mode=system] .usa-accordion__heading > .usa-accordion__button {
+      background-image: var(--fx-dark-icon);
+    }
+  }
+}
+
 .usa-accordion__content,.usa-banner__content{background:var(--fx-canvas);color:var(--fx-text);border:1px solid var(--fx-border)}
 .usa-banner,.usa-banner__header{background:var(--fx-surface)!important;color:var(--fx-text)!important}
 .usa-banner__header-text,.usa-banner__header-action{text-align:start}
